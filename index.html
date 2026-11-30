@@ -54,7 +54,7 @@ ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
 <body>
 <main>
   <h1>Оберіть мітку доступу</h1>
-  <p class="lead">Можна обрати один товар або обидва, і кількість теж. Сума рахується внизу. Натисніть «Замовити в WhatsApp» — відкриється чат із готовим повідомленням.</p>
+  <p class="lead">Можна обрати один товар або обидва, і кількість теж. Сума рахується внизу. Доставка — 100 ₴ на всіх, ділиться порівну між усіма, хто замовив; вашу частку напишуть у WhatsApp. Натисніть «Замовити в WhatsApp» — відкриється чат із готовим повідомленням.</p>
   <div class="grid" id="grid"></div>
   <p class="note">Якщо WhatsApp не відкрився, напишіть на номер +380 98 344 98 78.</p>
 </main>
@@ -96,10 +96,10 @@ function render(){
   });
   total=Math.round(total*100)/100;
   document.getElementById('total').textContent=fmt(total);
-  document.getElementById('cnt').textContent=n?`Обрано: ${n} шт.`:'Нічого не обрано';
+  document.getElementById('cnt').textContent=n?`Обрано: ${n} шт. · без доставки`:'Нічого не обрано';
   const o=document.getElementById('order');
   if(n){
-    const text='Хочу взяти:\n'+lines.join('\n')+'\nРазом: '+fmt(total);
+    const text='Хочу взяти:\n'+lines.join('\n')+'\nРазом за товар: '+fmt(total)+' (без доставки)';
     o.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);o.classList.remove('off');
   }else{o.href='#';o.classList.add('off')}
 }
